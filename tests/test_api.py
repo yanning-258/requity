@@ -11,7 +11,7 @@ def test_health_returns_ok() -> None:
     assert response.json() == {"status": "ok"}
 
 
-def test_research_request_is_validated_and_normalized() -> None:
+def test_research_returns_placeholder_report() -> None:
     client = TestClient(app)
 
     response = client.post(
@@ -20,10 +20,13 @@ def test_research_request_is_validated_and_normalized() -> None:
     )
 
     assert response.status_code == 200
-    assert response.json() == {
-        "ticker": "AAPL",
-        "as_of": None,
-    }
+
+    report = response.json()
+
+    assert report["ticker"] == "AAPL"
+    assert report["claims"] == []
+    assert report["metrics"] == []
+    assert report["warnings"] == ["Placeholder report; no external research has run."]
 
 
 def test_research_request_requires_ticker() -> None:
@@ -32,6 +35,7 @@ def test_research_request_requires_ticker() -> None:
     response = client.post("/research", json={})
 
     assert response.status_code == 422
+
 
 def test_each_request_receives_a_unique_run_id() -> None:
     client = TestClient(app)

@@ -10,9 +10,7 @@ def configure_logging(log_level: str) -> None:
             structlog.processors.TimeStamper(fmt="iso"),
             structlog.dev.ConsoleRenderer(),
         ],
-        wrapper_class=structlog.make_filtering_bound_logger(
-            getattr(logging, log_level)
-        ),
+        wrapper_class=structlog.make_filtering_bound_logger(getattr(logging, log_level)),
         logger_factory=structlog.PrintLoggerFactory(),
         cache_logger_on_first_use=True,
     )
