@@ -8,3 +8,8 @@ __pycache__/
 
 # OS
 .DS_Store
+
+#pytest cache
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
