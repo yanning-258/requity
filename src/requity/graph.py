@@ -1,7 +1,7 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import TypedDict
 
-from langgraph.graph import START, END, StateGraph
+from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 
 from requity.contracts import ResearchReport, ResearchRequest
@@ -26,7 +26,7 @@ def draft_report(state: ResearchState) -> ResearchOutput:
 
     report = ResearchReport(
         ticker=request.ticker,
-        generated_at=datetime.now(timezone.utc),
+        generated_at=datetime.now(UTC),
         summary="Research workflow has not yet been connected to data sources.",
         claims=[],
         metrics=[],

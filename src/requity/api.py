@@ -4,10 +4,10 @@ import structlog
 from fastapi import FastAPI, Request, Response
 from starlette.middleware.base import RequestResponseEndpoint
 
-from requity.contracts import ResearchRequest, ResearchReport
+from requity.contracts import ResearchReport, ResearchRequest
+from requity.graph import run_research
 from requity.observability import configure_logging
 from requity.settings import Settings
-from requity.graph import run_research, ResearchInput
 
 settings = Settings()
 configure_logging(settings.log_level)

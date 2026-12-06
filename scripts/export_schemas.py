@@ -5,7 +5,6 @@ from pydantic import BaseModel
 
 from requity.contracts import ResearchReport, ResearchRequest
 
-
 SCHEMAS_DIR = Path("schemas")
 
 CONTRACTS: dict[str, type[BaseModel]] = {

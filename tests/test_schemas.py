@@ -3,7 +3,6 @@ from pathlib import Path
 
 from requity.contracts import ResearchReport, ResearchRequest
 
-
 SCHEMAS_DIR = Path("schemas")
 
 

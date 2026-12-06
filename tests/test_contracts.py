@@ -1,15 +1,17 @@
+from datetime import UTC, date, datetime
+from decimal import Decimal
+
 import pytest
 from pydantic import ValidationError
-from datetime import date, datetime, timezone
+
 from requity.contracts import (
-    Contract,
-    ResearchRequest,
     Citation,
     Claim,
+    Contract,
     FinancialMetric,
     ResearchReport,
+    ResearchRequest,
 )
-from decimal import Decimal
 
 
 class ExampleContract(Contract):
@@ -18,8 +20,8 @@ class ExampleContract(Contract):
 
 def test_extra_field_rejected() -> None:
     with pytest.raises(ValidationError):
-        ExampleContract(
-            name="Apple", unexpected="value"
+        ExampleContract.model_validate(
+            {"name": "Apple", "unexpected": "value"}
         )  # create a fake contract with an extra field
 
 
@@ -27,7 +29,7 @@ def test_contract_is_immutable() -> None:
     contract = ExampleContract(name="Apple")
 
     with pytest.raises(ValidationError):
-        contract.name = "Microsoft"
+        contract.name = "Microsoft"  # type: ignore[misc]
 
 
 def test_research_request_normalize_ticker() -> None:
@@ -75,10 +77,7 @@ def test_citation_rejects_unknown_source_type() -> None:
 
 def test_citation_requires_source_id() -> None:
     with pytest.raises(ValidationError):
-        Citation(
-            source_type="filing",
-            url="https://example.com/filing",
-        )
+        Citation.model_validate({"source_type": "filing", "url": "https://example.com/filing"})
 
 
 def test_citation_requires_valid_url() -> None:
@@ -177,7 +176,7 @@ def test_research_report_assembles_cited_findings() -> None:
 
     report = ResearchReport(
         ticker="AAPL",
-        generated_at=datetime(2026, 11, 29, tzinfo=timezone.utc),
+        generated_at=datetime(2026, 11, 29, tzinfo=UTC),
         summary="Apple reported higher annual revenue.",
         claims=[claim],
         metrics=[metric],
