@@ -116,7 +116,7 @@ A `Makefile` wraps these: `make setup / start / dev / stop / test / schemas / cl
 ## Git workflow
 
 - `stable`: always green and runnable. Protected: no direct commits, merge by PR only.
-- Feature branches: `NNN-short-name` (e.g. `002-edgar-client`), numbered from the roadmap.
+- Feature branches: `NN-short-name` (e.g. `02-edgar-client`), numbered from the roadmap.
 - A PR merges when CI is green, the PR checklist is done, and the feature works end to end. Squash-merge, then delete the branch.
 - Enforced locally by pre-commit hooks and on GitHub by branch protection and CI.
 
@@ -142,13 +142,13 @@ Results go in a README table.
 
 | # | Branch | Scope |
 |---|---|---|
-| 001 | `001-project-scaffold` | Tooling, contracts, logging, tracing, CI, placeholder graph |
-| 002 | `002-edgar-client` | SEC EDGAR client (companyfacts, submissions), rate limiting, caching |
-| 003 | `003-filings-rag` | Filing sectioning, embeddings, retrieval with section-level citations |
-| 004 | `004-financials-agent` | XBRL → ratios as tools; financials subgraph |
-| 005 | `005-valuation-agent` | DCF / comps tools, `interrupt()` for assumption approval |
-| 006 | `006-news-agent` | Recent news and events |
-| 007 | `007-orchestrator-fanout` | Planner + `Send` fan-out, persistent checkpointer |
-| 008 | `008-critic-loop` | Claim verification and bounded revise loop |
-| 009 | `009-evals` | Golden set, LangSmith datasets, accuracy / faithfulness / cost results |
-| 010 | `010-ui` | Streaming UI showing agent progress and the final report |
+| 01 | `01-project-scaffold` | Tooling, contracts, logging, tracing, CI, placeholder graph |
+| 02 | `02-edgar-client` | SEC EDGAR client (companyfacts, submissions), rate limiting, caching |
+| 03 | `03-filings-rag` | Filing sectioning, embeddings, retrieval with section-level citations |
+| 04 | `04-financials-agent` | XBRL → ratios as tools; financials subgraph |
+| 05 | `05-valuation-agent` | DCF / comps tools, `interrupt()` for assumption approval |
+| 06 | `06-news-agent` | Recent news and events |
+| 07 | `07-orchestrator-fanout` | Planner + `Send` fan-out, persistent checkpointer |
+| 08 | `08-critic-loop` | Claim verification and bounded revise loop |
+| 09 | `09-evals` | Golden set, LangSmith datasets, accuracy / faithfulness / cost results |
+| 10 | `10-ui` | Streaming UI showing agent progress and the final report |
